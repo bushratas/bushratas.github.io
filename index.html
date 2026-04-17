@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bushra Tasneem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --serif: 'DM Serif Display', serif;
+      --mono: 'DM Mono', monospace;
+      --terracotta: #C9623F;
+      --terracotta-light: #F5EAE4;
+      --amber: #C8861A;
+      --amber-light: #FBF2E0;
+      --sage: #5A7A5C;
+      --sage-light: #E6EFE6;
+      --sand: #E8DDD0;
+      --bg: #FAF7F4;
+      --bg-card: #ffffff;
+      --text-primary: #1a1a1a;
+      --text-secondary: #555;
+      --text-tertiary: #999;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5rem;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 32px;
+      color: var(--terracotta);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--text-tertiary);
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .hero {
+      margin-bottom: 5rem;
+      border-top: 2px solid var(--terracotta);
+      padding-top: 3rem;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--terracotta);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: 50px;
+      line-height: 1.1;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      max-width: 580px;
+      color: var(--text-primary);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .hero-bio {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #fff;
+      background: var(--terracotta);
+      text-decoration: none;
+      padding: 10px 20px;
+      transition: opacity 0.2s;
+    }
+
+    .hero-cta:hover { opacity: 0.85; }
+
+    .section {
+      margin-bottom: 4rem;
+      padding-top: 2rem;
+      border-top: 0.5px solid var(--sand);
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-tertiary);
+      margin-bottom: 2rem;
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .interests-grid { grid-template-columns: 1fr; }
+    }
+
+    .interest-item { padding: 1.25rem 1.5rem; }
+    .interest-item:nth-child(1) { background: var(--terracotta-light); border-left: 3px solid var(--terracotta); }
+    .interest-item:nth-child(2) { background: var(--amber-light); border-left: 3px solid var(--amber); }
+    .interest-item:nth-child(3) { background: var(--sage-light); border-left: 3px solid var(--sage); }
+    .interest-item:nth-child(4) { background: #F0EBE3; border-left: 3px solid #A0856A; }
+
+    .interest-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-tertiary);
+      margin-bottom: 0.4rem;
+    }
+
+    .interest-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .interest-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stack-pill {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      border: 0.5px solid var(--sand);
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+    }
+
+    .timeline { display: flex; flex-direction: column; }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-bottom: 0.5px solid var(--sand);
+      align-items: start;
+    }
+
+    @media (max-width: 520px) {
+      .timeline-row { grid-template-columns: 1fr; gap: 0.25rem; }
+    }
+
+    .timeline-meta { display: flex; flex-direction: column; gap: 3px; }
+
+    .timeline-org {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .timeline-date { font-size: 11px; color: var(--terracotta); }
+
+    .timeline-role {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .timeline-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .contact-intro {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      max-width: 420px;
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-item { display: flex; flex-direction: column; gap: 2px; }
+
+    .contact-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-tertiary);
+    }
+
+    .contact-value {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-bottom: 0.5px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-value:hover {
+      color: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .footer {
+      margin-top: 5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--sage);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.06em;
+    }
+
+    .footer span:last-child { color: var(--sage); }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <nav class="nav">
+      <span class="nav-logo">Bushra Tasneem</span>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#experience">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <p class="hero-label">Data . AI . Mission-Driven Tech</p>
+      <h1>I build data infrastructure with integrity so teams can <em>report with confidence</em> and grow into AI.</h1>
+      <p class="hero-bio">I help teams achieve and maintain data integrity, building the infrastructure and pipelines that make reporting trustworthy and sustainable. From cloud architecture to analytics, I own the full stack so the numbers your team depends on are ones you can stand behind.</p>
+      <a class="hero-cta" href="mailto:tasneembushra62@gmail.com">Get in touch →</a>
+    </section>
+
+    <section class="section" id="work">
+      <p class="section-label">What I do</p>
+      <div class="interests-grid">
+        <div class="interest-item">
+          <div class="interest-tag">01</div>
+          <div class="interest-title">Data Integrity</div>
+          <div class="interest-desc">Diagnosing and fixing the root causes of unreliable data so teams stop second-guessing their reports.</div>
+        </div>
+        <div class="interest-item">
+          <div class="interest-tag">02</div>
+          <div class="interest-title">Data Architecture</div>
+          <div class="interest-desc">Designing and building data systems from the ground up, recommending the right architecture, implementing ETL pipelines, and making sure everything holds together for reliable reporting.</div>
+        </div>
+        <div class="interest-item">
+          <div class="interest-tag">03</div>
+          <div class="interest-title">Analytics for Financial Reporting</div>
+          <div class="interest-desc">Translating infrastructure work into analytics that drive real financial reporting and lending decisions for community-focused organizations.</div>
+        </div>
+        <div class="interest-item">
+          <div class="interest-tag">04</div>
+          <div class="interest-title">AI Readiness</div>
+          <div class="interest-desc">Helping mission-driven lenders reduce manual work and build the foundations needed to responsibly adopt AI.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <p class="section-label">Experience</p>
+      <div class="timeline">
+        <div class="timeline-row">
+          <div class="timeline-meta">
+            <span class="timeline-org">Pacific Community Ventures</span>
+            <span class="timeline-date">Current</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-role">Data Engineer</div>
+            <div class="timeline-desc">Own the full data stack at a community lender funding entrepreneurs in underserved communities. Rebuilt and stabilized infrastructure, and deliver analytics that inform lending decisions.</div>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-meta">
+            <span class="timeline-org">Consulting</span>
+            <span class="timeline-date">Ongoing</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-role">Technical Consultant</div>
+            <div class="timeline-desc">Work externally with mission-driven lenders to modernize data infrastructure, reduce manual processes, and build toward AI adoption.</div>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-meta">
+            <span class="timeline-org">Cribl</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-role">Software Engineer</div>
+            <div class="timeline-desc">Built cloud systems and authentication infrastructure in a fast-paced data observability environment.</div>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-meta">
+            <span class="timeline-org">CarMax</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-role">Cloud Engineer</div>
+            <div class="timeline-desc">Set up Azure infrastructure and ETL pipelines at scale, supporting data operations across one of the US's largest used car retailers.</div>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-meta">
+            <span class="timeline-org">Community Orgs</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-role">Data Consultant</div>
+            <div class="timeline-desc">Provided data and technical consulting to community organizations, an ongoing thread throughout my career.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="section-label">Stack</p>
+      <div class="stack-list">
+        <span class="stack-pill">Python</span>
+        <span class="stack-pill">SQL</span>
+        <span class="stack-pill">Airflow</span>
+        <span class="stack-pill">Snowflake</span>
+        <span class="stack-pill">Redshift</span>
+        <span class="stack-pill">Tableau</span>
+        <span class="stack-pill">AWS</span>
+        <span class="stack-pill">Azure</span>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <p class="section-label">Get in touch</p>
+      <p class="contact-intro">Open to conversations with mission-driven organizations looking to modernize their data infrastructure.</p>
+      <div class="contact-row">
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <a class="contact-value" href="mailto:tasneembushra62@gmail.com">tasneembushra62@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">LinkedIn</span>
+          <a class="contact-value" href="https://www.linkedin.com/in/bushratasneem/" target="_blank" rel="noopener">linkedin.com/in/bushratasneem</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">GitHub</span>
+          <a class="contact-value" href="https://github.com/bushratas" target="_blank" rel="noopener">github.com/bushratas</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Bushra Tasneem &copy; All rights reserved</span>
+      <span>Data . AI . Mission-Driven Tech</span>
+    </footer>
+  </div>
+</body>
+</html>
